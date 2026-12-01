@@ -7,8 +7,45 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="masthead">
+  <p class="kicker">DefiLlama snapshot, 14 Nov 2026</p>
+  <h1>Token Radar</h1>
+  <p class="tagline">Pre-token DeFi protocols, ranked by what a token would be worth if the
+  protocol launched one today — every estimate shown as a range, with a concrete
+  farm plan for each protocol.</p>
+</header>
+
+<main id="board">
+  <section class="controls" aria-label="Board controls">
+    <label class="field">Search
+      <input id="q" type="search" placeholder="Name or slug…" autocomplete="off">
+    </label>
+    <label class="field">Category
+      <select id="category"></select>
+    </label>
+    <div class="tabs" role="tablist" aria-label="Board view">
+      <button id="tab-pre" class="tab on" role="tab" aria-selected="true">Pre-token board</button>
+      <button id="tab-live" class="tab" role="tab" aria-selected="false">Live tokens</button>
+    </div>
+  </section>
+
+  <p id="count" class="count" aria-live="polite"></p>
+
+  <div class="table-wrap">
+    <table id="grid">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="hint">Click a row for the detail view: the value range, why the model
+  scored it that way, and the seven farm steps.</p>
+
+  <section id="fit-panel" class="panel" aria-label="How the fit was made"></section>
+  <section id="model-panel" class="panel" aria-label="The model"></section>
+</main>
+
+<dialog id="detail" class="detail"></dialog>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
